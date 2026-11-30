@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root { color-scheme: dark; background: #000; color: #fff; font-family: Arial, Helvetica, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid white; outline-offset: -5px; }
+.masthead { position: absolute; inset: 0 0 auto; height: 64px; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; z-index: 30; pointer-events: none; }
+.wordmark { font-size: 30px; font-weight: 800; letter-spacing: -3px; pointer-events: auto; }
+.wordmark span { font-size: 12px; vertical-align: super; margin-left: 5px; letter-spacing: 0; }
+.masthead-title, .edition, .eyebrow, .card-category, .footer-bar, .slot-caption, .card-action { font-family: 'Courier New', monospace; font-size: 12px; letter-spacing: 1.6px; }
+.masthead-title { position: absolute; left: 50%; transform: translateX(-50%); color: #aaa; }
+.masthead-title span { padding: 0 14px; color: #555; }
+.edition { color: #777; }
+.portfolio-grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); }
+.grid-cell { border-right: 1px solid #ffffff13; border-bottom: 1px solid #ffffff13; }
+.name-stage { position: absolute; top: 50%; left: 9%; transform: translateY(-50%); z-index: 20; pointer-events: none; }
+.eyebrow { color: #888; }
+.hero-name { margin: 22px 0 24px; font-size: 10vw; line-height: .88; font-weight: 500; letter-spacing: -.075em; }
+.hero-name > span:not(.name-period) { margin-left: 6vw; }
+.name-period { color: #777; }
+.name-caption { margin-top: 32px; font-size: 15px; color: #888; }
+.floating-slot { position: absolute; left: calc(75% - 60px); top: calc(50% - 60px); width: 120px; height: 120px; display: grid; place-items: center; background: #000; border: 1px solid #ffffff45; border-radius: 2px; z-index: 25; }
+.floating-slot svg { width: 52px; height: 52px; }
+.slot-caption { position: absolute; bottom: -34px; white-space: nowrap; color: #777; font-size: 10px; }
+.portfolio-card { position: absolute; width: 25%; height: 25%; background: #000; border-right: 1px solid #ffffff26; border-bottom: 1px solid #ffffff26; }
+.card-interior { width: 100%; height: 100%; padding: 27px 30px 20px; display: flex; flex-direction: column; align-items: flex-start; }
+.stack-card:nth-of-type(-n+4) .card-interior { padding-top: 68px; }
+.card-category { color: #707070; font-size: 10px; letter-spacing: 1.4px; }
+.stack-logo { width: 42px; height: 42px; margin: auto 0; flex-shrink: 0; }
+.card-bottom { display: flex; width: 100%; align-items: center; justify-content: space-between; }
+.portfolio-card h2 { margin: 0; font-size: 19px; font-weight: 500; letter-spacing: -.5px; }
+.card-action { font-size: 9px; color: #aaa; opacity: 0; }
+.card-description { position: absolute; right: 26px; top: 50%; width: 55%; margin: 0; font-size: 12px; line-height: 1.6; color: #999; opacity: 0; }
+.portfolio-card:hover .card-action, .portfolio-card:focus-visible .card-action, .portfolio-card:hover .card-description, .portfolio-card:focus-visible .card-description { opacity: 1; }
+.connect-panel { position: absolute; top: 50%; left: 0; width: 50%; height: 50%; padding: 44px 40px; background: #000; border-right: 1px solid #ffffff26; overflow: hidden; }
+.connect-panel > p { font-size: 4.5vw; line-height: 1.08; font-weight: 400; letter-spacing: -.065em; margin: 28px 0 24px; }
+.connect-panel > p span { font-family: Georgia, serif; font-style: italic; }
+.connect-caption { color: #777; font-size: 14px; }
+.connect-mark { position: absolute; right: 40px; bottom: 56px; font-size: 90px; line-height: 1; }
+.social-card { padding: 26px 30px; display: flex; flex-direction: column; align-items: flex-start; }
+.social-logo { width: 27px; height: 27px; margin: auto 0 13px; flex-shrink: 0; }
+.social-handle { color: #777; font-size: 12px; margin-top: 7px; }
+.social-card:nth-last-of-type(-n+2) { padding-bottom: 55px; }
+.footer-bar { position: absolute; bottom: 0; left: 0; width: 100%; height: 40px; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; z-index: 50; color: #777; font-size: 10px; pointer-events: none; }
+.footer-center { position: absolute; left: 50%; transform: translateX(-50%); }
+.footer-bar button { color: #bbb; border: 0; background: transparent; font: inherit; letter-spacing: inherit; pointer-events: auto; padding: 10px 0 10px 18px; }
+.footer-bar button span { font-size: 16px; margin-left: 14px; }
+.ambient-light { position: absolute; inset: 0; pointer-events: none; z-index: 20; }
