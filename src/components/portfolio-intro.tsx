@@ -5,9 +5,9 @@ import { useEffect, useReducer, useState } from 'react';
 import { stack, socials } from '@/lib/portfolio';
 
 const ease = [0.16, 1, 0.3, 1] as const;
-// Duration-based springs preserve a sequential rhythm within the eight-second budget.
-const morphSpring = { type: 'spring' as const, duration: 0.5, bounce: 0.16 };
-const popSpring = { type: 'spring' as const, stiffness: 120, damping: 14 };
+// A slower, low-bounce handoff gives each icon time to settle before the next.
+const morphSpring = { type: 'spring' as const, duration: 0.95, bounce: 0.08 };
+const popSpring = { type: 'spring' as const, stiffness: 75, damping: 20 };
 type State = { phase: 'name' | 'slot' | 'morph' | 'socials' | 'idle'; index: number };
 type Action = 'NAME_DONE' | 'RELEASE' | 'LANDED' | 'SETTLED' | 'SKIP' | 'REPLAY';
 let introSeen = false; // Survives client navigation, resets on a fresh document load.
@@ -44,7 +44,7 @@ export default function PortfolioIntro() {
   useEffect(() => {
     if (state.phase !== 'name') return;
     setCycle(0);
-    const timer = window.setInterval(() => setCycle(value => (value + 1) % stack.length), 200);
+    const timer = window.setInterval(() => setCycle(value => (value + 1) % stack.length), 400);
     return () => window.clearInterval(timer);
   }, [state.phase]);
 
@@ -70,15 +70,16 @@ export default function PortfolioIntro() {
         {Array.from({ length: 16 }, (_, index) => <div className="grid-cell" key={index} />)}
       </div>
 
+      <div className="card-stage">
       <AnimatePresence>
-        {state.phase === 'name' && <motion.div key="name" className="name-stage" initial={{ x: '100vw', y: '-50%', opacity: 0, filter: 'blur(8px)' }} animate={{ x: 0, y: '-50%', opacity: 1, filter: 'blur(0px)' }} exit={{ x: '-100vw', opacity: 0, filter: 'blur(8px)', transition: { duration: 0.6, ease } }} transition={{ duration: 1.2, ease }}>
+        {state.phase === 'name' && <motion.div key="name" className="name-stage" initial={{ x: '100vw', y: '-50%', opacity: 0, filter: 'blur(8px)' }} animate={{ x: 0, y: '-50%', opacity: 1, filter: 'blur(0px)' }} exit={{ x: '-100vw', opacity: 0, filter: 'blur(8px)', transition: { duration: 1, ease } }} transition={{ duration: 1.8, ease }}>
           <p className="eyebrow">IDEAS INTO INTERFACES.</p>
           <p className="hero-name">Sardar<br /><span>Malahim</span><span className="name-period">.</span></p>
-          <motion.p className="name-caption" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 1.1 }} onAnimationComplete={() => dispatch('NAME_DONE')}>A developer. A toolkit. Endless possibilities.</motion.p>
+          <motion.p className="name-caption" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 2 }} onAnimationComplete={() => dispatch('NAME_DONE')}>A developer. A toolkit. Endless possibilities.</motion.p>
         </motion.div>}
 
-        {(state.phase === 'name' || state.phase === 'slot') && <motion.div key={`slot-${state.index}`} layoutId={`stack-${state.index}`} className="floating-slot" transition={{ layout: morphSpring }}>
-          <motion.div key={state.phase === 'name' ? cycle : 'ready'} initial={{ opacity: 0, scale: 0.72, rotate: -12 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: state.phase === 'slot' ? 0.15 : 0.19, ease }} onAnimationComplete={() => { if (state.phase === 'slot') dispatch('RELEASE'); }}>
+        {(state.phase === 'name' || state.phase === 'slot') && <motion.div key={`slot-${state.index}`} layoutId={`stack-${state.index}`} className="floating-slot" style={{ borderRadius: 22 }} transition={{ layout: morphSpring, default: { duration: 0.45, ease } }}>
+          <motion.div key={state.phase === 'name' ? cycle : 'ready'} initial={{ opacity: 0, scale: 0.9, rotate: -4 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: state.phase === 'slot' ? 0.4 : 0.32, delay: state.phase === 'slot' ? 0.12 : 0, ease }} onAnimationComplete={() => { if (state.phase === 'slot') dispatch('RELEASE'); }}>
             <ActiveIcon aria-hidden />
           </motion.div>
           <span className="slot-caption">{state.phase === 'name' ? 'ASSEMBLING MY WORLD' : stack[state.index].name}</span>
@@ -86,8 +87,8 @@ export default function PortfolioIntro() {
 
         {stack.slice(0, placed).map((item, index) => {
           const Icon = item.icon;
-          return <motion.a key={`card-${index}`} layoutId={`stack-${index}`} className="stack-card portfolio-card" style={{ left: `${index % 4 * 25}%`, top: `${Math.floor(index / 4) * 25}%` }} href={item.href} target="_blank" rel="noopener noreferrer" tabIndex={idle ? 0 : -1} aria-label={`${item.name} repositories on GitHub`} transition={{ layout: morphSpring }} onLayoutAnimationComplete={() => { if (state.phase === 'morph' && state.index === index) dispatch('LANDED'); }} whileHover={idle ? { scale: 1.03, zIndex: 10, backgroundColor: '#0b0b0b', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.75), 0 0 36px rgba(255,255,255,0.07)' } : undefined}>
-            <motion.div className="card-interior" initial={{ scale: 1.05 }} animate={{ scale: 1 }} transition={morphSpring}>
+          return <motion.a key={`card-${index}`} layoutId={`stack-${index}`} className="stack-card portfolio-card" style={{ left: `calc(${index % 4 * 25}% + 6px)`, top: `calc(${Math.floor(index / 4) * 25}% + 6px)`, borderRadius: 22 }} href={item.href} target="_blank" rel="noopener noreferrer" tabIndex={idle ? 0 : -1} aria-label={`${item.name} repositories on GitHub`} transition={{ layout: morphSpring, default: { duration: 0.45, ease } }} onLayoutAnimationComplete={() => { if (state.phase === 'morph' && state.index === index) dispatch('LANDED'); }} whileHover={idle ? { scale: 1.015, zIndex: 10, backgroundColor: 'rgba(255,255,255,0.07)', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.35), 0 0 36px rgba(255,255,255,0.07)' } : undefined}>
+            <motion.div className="card-interior" initial={{ scale: 1.025 }} animate={{ scale: 1 }} transition={morphSpring}>
               <span className="card-category">{item.category}</span>
               <Icon className="stack-logo" aria-hidden />
               <div className="card-bottom"><h2>{item.name}</h2><span className="card-action">VIEW CODE</span></div>
@@ -96,7 +97,7 @@ export default function PortfolioIntro() {
           </motion.a>;
         })}
 
-        {showSocials && <motion.div key="connect" className="connect-panel" initial={reduced ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }}>
+        {showSocials && <motion.div key="connect" className="connect-panel" initial={reduced ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease }}>
           <span className="eyebrow">THE OTHER SIDE OF THE SCREEN</span>
           <p>Good things start<br />with a <span>hello.</span></p>
           <span className="connect-caption">Have something in mind? Let’s build it.</span>
@@ -105,11 +106,12 @@ export default function PortfolioIntro() {
 
         {showSocials && socials.map((item, index) => {
           const Icon = item.icon;
-          return <motion.a key={item.name} href={item.href} target={item.href.startsWith('https') ? '_blank' : undefined} rel="noopener noreferrer" className="social-card portfolio-card" style={{ left: `${(index % 2 + 2) * 25}%`, top: `${(Math.floor(index / 2) + 2) * 25}%` }} initial={reduced ? false : { opacity: 0, scale: 0.85, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ ...popSpring, delay: idle ? 0 : index * 0.05 }} onAnimationComplete={() => { if (index === socials.length - 1) dispatch('SETTLED'); }} whileHover={idle ? { scale: 1.03, zIndex: 10, backgroundColor: '#0b0b0b', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.75), 0 0 36px rgba(255,255,255,0.07)' } : undefined} tabIndex={idle ? 0 : -1}>
+          return <motion.a key={item.name} href={item.href} target={item.href.startsWith('https') ? '_blank' : undefined} rel="noopener noreferrer" className="social-card portfolio-card" style={{ left: `calc(${(index % 2 + 2) * 25}% + 6px)`, top: `calc(${(Math.floor(index / 2) + 2) * 25}% + 6px)`, borderRadius: 22 }} initial={reduced ? false : { opacity: 0, scale: 0.96, y: 16 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ ...popSpring, delay: idle ? 0 : 0.25 + index * 0.12 }} onAnimationComplete={() => { if (index === socials.length - 1) dispatch('SETTLED'); }} whileHover={idle ? { scale: 1.015, zIndex: 10, backgroundColor: 'rgba(255,255,255,0.07)', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.35), 0 0 36px rgba(255,255,255,0.07)' } : undefined} tabIndex={idle ? 0 : -1}>
             <span className="card-category">{item.label}</span><Icon className="social-logo" aria-hidden /><h2>{item.name}</h2><span className="social-handle">{item.handle}</span>
           </motion.a>;
         })}
       </AnimatePresence>
+      </div>
 
       {idle && !reduced && <motion.div className="ambient-light" initial={{ opacity: 0 }} animate={{ opacity: 0.4 }} transition={{ duration: 2 }} style={{ background: `radial-gradient(550px circle at ${light.x}% ${light.y}%, rgba(255,255,255,0.055), transparent 75%)` }} />}
 

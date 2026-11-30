@@ -15,7 +15,7 @@ Open http://localhost:3000. Production: `npm run build`, then `npm start`. Type 
 
 The reducer in `src/components/portfolio-intro.tsx` advances through name → morph → slot → socials → idle. Animation-completion events drive handoffs; no wall-clock timeout schedules the sequence. The icon reel interval only changes the preview icon.
 
-Each stack icon shares a layout ID between the floating slot and its destination card, inside one AnimatePresence. The 500ms duration-based spring and 150ms slot entrance keep the eight sequential landings near the requested eight-second budget. The reel shows all eight icons in 1.6 seconds (200ms each); 400ms each would require 3.2 seconds. Socials use stiffness 120 / damping 14 with 50ms stagger.
+Each stack icon shares a layout ID between the floating slot and its destination card, inside one AnimatePresence. The revised, slower sequence uses a 3.2-second opening, 950ms low-bounce morphs, and a 520ms slot reveal/pause between flights. It targets roughly 15–17 seconds, prioritizing deliberate pacing over the original eight-second brief. Socials use stiffness 75 / damping 20 with 120ms stagger. Rounded, translucent monochrome cards have 12px gutters and soft glass highlights.
 
 Click anywhere during the intro or use Skip intro. Replay intro restarts it. A module-level flag remembers completion across soft navigation, while a fresh page load starts a new intro. Reduced-motion preferences skip the intro and disable ambient motion.
 
